@@ -16,21 +16,21 @@
 //      示例 2：
 //          输入：nums = [2,2,1,9], target = 10
 //          输出：4
-//          解释：符合预算的采购方案如下： 
-//              nums[0] + nums[1] = 4 
-//              nums[0] + nums[2] = 3 
-//              nums[1] + nums[2] = 3 
+//          解释：符合预算的采购方案如下：
+//              nums[0] + nums[1] = 4
+//              nums[0] + nums[2] = 3
+//              nums[1] + nums[2] = 3
 //              nums[2] + nums[3] = 10
 //      提示:
 //          2 <= nums.length <= 10^5
 //          1 <= nums[i], target <= 10^5
 
-int PurchasePlans(int* nums, int numsSize, int target);
+int PurchasePlans(int *nums, int numsSize, int target);
 
 int main()
 {
     int n = GenerateRandomNum(1, 10);
-    int *vec = GenerateRandomVec(1, 100, n);
+    int *vec = GenerateRandomVec(1, 50, n);
     int target = GenerateRandomNum(1, 100);
     PrintVecElement(vec, n);
     int ans = PurchasePlans(vec, n, target);
@@ -38,7 +38,33 @@ int main()
     FreeVec(vec);
 }
 
-int PurchasePlans(int* nums, int numsSize, int target)
+int CompareInt(const void* a, const void* b)
 {
-    
+    int* tema = (int*)a;
+    int* temb = (int*)b;
+    return (*tema) - (*temb);
+}
+
+// 双指针
+// Time: O(N)
+// Space: O(1)
+int PurchasePlans(int *nums, int numsSize, int target)
+{
+    long ans = 0;
+    qsort(nums, numsSize, sizeof(int), CompareInt);
+    int left = 0;
+    int right = numsSize - 1;
+    while (left < right)
+    {
+        if (nums[left] + nums[right] > target)
+        {
+            right--;
+        }
+        else
+        {
+            ans += (right - left);
+            left++;
+        }
+    }
+    return (int)(ans % (1000000007));
 }

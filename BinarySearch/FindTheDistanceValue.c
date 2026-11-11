@@ -41,7 +41,8 @@
 //          -10^3 <= arr1[i], arr2[j] <= 10^3
 //          0 <= d <= 100
 
-int FindTheDistanceValue(int *arr1, int arr1Size, int *arr2, int arr2Size, int d);
+int FindTheDistanceValue_A(int *arr1, int arr1Size, int *arr2, int arr2Size, int d);
+int FindTheDistanceValue_B(int *arr1, int arr1Size, int *arr2, int arr2Size, int d);
 
 int main()
 {
@@ -52,8 +53,10 @@ int main()
     int d = GenerateRandomNum(1, 20);
     PrintVecElement(vec1, n1);
     PrintVecElement(vec2, n2);
-    int ansA = FindTheDistanceValue(vec1, n1, vec2, n2, d);
+    int ansA = FindTheDistanceValue_A(vec1, n1, vec2, n2, d);
+    int ansB = FindTheDistanceValue_B(vec1, n1, vec2, n2, d);
     printf("两个数组间的距离值 为: %d\n", ansA);
+    printf("两个数组间的距离值 为: %d\n", ansB);
     FreeVec(vec1);
     FreeVec(vec2);
 }
@@ -61,7 +64,7 @@ int main()
 // 模拟：
 // Time: O(N)
 // Space: O(1)
-int FindTheDistanceValue(int *arr1, int arr1Size, int *arr2, int arr2Size, int d)
+int FindTheDistanceValue_A(int *arr1, int arr1Size, int *arr2, int arr2Size, int d)
 {
     int ans = 0;
     bool f = true;
@@ -76,6 +79,58 @@ int FindTheDistanceValue(int *arr1, int arr1Size, int *arr2, int arr2Size, int d
                 break;
             }
         }
+        ans += (f ? 1 : 0);
+    }
+    return ans;
+}
+
+int CompareInt(const void *a, const void *b)
+{
+    int *tema = (int *)a;
+    int *temb = (int *)b;
+    return *tema - *temb;
+}
+
+bool BinarySearch(int *arr, int l, int target, int d)
+{
+    int left = 0;
+    int right = l - 1;
+    int ans = -1;
+    while (left <= right)
+    {
+        int mid = left + ((right - left) >> 1);
+        if (arr[mid] >= target)
+        {
+            ans = mid;
+            right = mid - 1;
+        }
+        else
+        {
+            left = mid + 1;
+        }
+    }
+    if (ans == -1)
+    {
+        return abs(arr[l - 1] - target) > d;
+    }
+    else if (ans == 0)
+    {
+        return abs(arr[ans] - target) > d;
+    }
+    return abs(arr[ans] - target) > d && abs(arr[ans - 1] - target) > d;
+}
+
+// 二分查找:
+// Time: O(nlogn)
+// Space: O(logn)
+int FindTheDistanceValue_B(int *arr1, int arr1Size, int *arr2, int arr2Size, int d)
+{
+    int ans = 0;
+    qsort(arr2, arr2Size, sizeof(int), CompareInt);
+
+    for (int i = 0; i < arr1Size; i++)
+    {
+        bool f = BinarySearch(arr2, arr2Size, arr1[i], d);
         ans += (f ? 1 : 0);
     }
     return ans;
