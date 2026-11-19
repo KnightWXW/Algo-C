@@ -15,7 +15,7 @@
 //      示例 2:
 //          输入：nums = [-1,-100,3,99], k = 2
 //          输出：[3,99,-1,-100]
-//          解释: 
+//          解释:
 //              向右轮转 1 步: [99,-1,-100,3]
 //              向右轮转 2 步: [3,99,-1,-100]
 //      提示：
@@ -26,12 +26,12 @@
 //          尽可能想出更多的解决方案，至少有 三种 不同的方法可以解决这个问题。
 //          你可以使用空间复杂度为 O(1) 的 原地 算法解决这个问题吗？
 
-void Rotate_A(int* nums, int numsSize, int k)
+void Rotate_A(int *nums, int numsSize, int k);
 
 int main()
 {
     int n = GenerateRandomNum(0, 10);
-    int* vec = GenerateRandomVec(0, 10, n);
+    int *vec = GenerateRandomVec(0, 10, n);
     PrintVecElement(vec, n);
     int k = GenerateRandomNum(0, 10);
     Rotate_A(vec, n, k);
@@ -40,7 +40,31 @@ int main()
     FreeVec(vec);
 }
 
-void Rotate_A(int* nums, int numsSize, int k)
+void Reverse(int* nums, int i, int j)
 {
     
+    while(i <= j)
+    {
+        int tem = nums[i];
+        nums[i] = nums[j];
+        nums[j] = tem;
+        i++;
+        j--;
+    }
+    return ;
+}
+
+// 反转数组: 三次反转数组
+// Time: O(n)
+// Space: O(1)
+void Rotate_A(int* nums, int numsSize, int k)
+{
+    k = k % numsSize;
+    if(k == 0)
+    {
+        return;
+    }
+    Reverse(nums, 0, numsSize - 1);
+    Reverse(nums, 0, k - 1);
+    Reverse(nums, k, numsSize - 1);
 }

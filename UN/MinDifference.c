@@ -36,7 +36,7 @@
 //          1 <= nums.length <= 105
 //          -109 <= nums[i] <= 109
 
-int MinDifference(int* nums, int numsSize);
+int MinDifference(int *nums, int numsSize);
 
 int main()
 {
@@ -48,7 +48,6 @@ int main()
     FreeVec(vec);
 }
 
-int MinDifference(int* nums, int numsSize)
+int MinDifference(int *nums, int numsSize)
 {
-
 }

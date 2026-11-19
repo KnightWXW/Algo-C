@@ -31,8 +31,16 @@ int main()
     printf("统计[1, %d]范围内的逗号 为 %d \n", n, ans_A);
 }
 
+// 模拟
+// Time: O(logn)
+// Space: O(1)
 int CountCommas(int n)
 {
-    int ans = 0;
-    if(n < )
+    int cnt = 0;
+    while (n >= 1000)
+    {
+        cnt += (n - 999);
+        n /= 1000;
+    }
+    return cnt;
 }

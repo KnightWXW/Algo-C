@@ -1,4 +1,4 @@
-#include ".../../Mybasic/mybasic.h"
+#include "../Mybasic/mybasic.h"
 
 //      LeetCode 74. 搜索二维矩阵
 
@@ -20,7 +20,7 @@
 //          1 <= m, n <= 100
 //          -104 <= matrix[i][j], target <= 104
 
-bool SearchMatrix(int **matrix, int matrixSize, int *matrixColSize, int target);
+bool SearchMatrix_A(int **matrix, int matrixSize, int *matrixColSize, int target);
 
 int main()
 {
@@ -45,14 +45,30 @@ int main()
     vec1[2][3] = 60;
     PrintVecElement2D(vec1, r1, c1);
     int target1 = 3;
-    bool ans1 = SearchMatrix(vec1, r1, &c1, target1);
+    bool ans1 = SearchMatrix_A(vec1, r1, &c1, target1);
     printf("%d 在矩阵中吗？\n", target1);
     PrintfBool(ans1);
     FreeVec2D(vec1, r1);
 }
 
-
-bool SearchMatrix(int **matrix, int matrixSize, int *matrixColSize, int target)
+bool SearchMatrix_A(int **matrix, int matrixSize, int *matrixColSize, int target)
 {
-
+    int i = 0;
+    int j = (*matrixColSize) - 1;
+    while (i < matrixSize && j >= 0)
+    {
+        if (target < matrix[i][j])
+        {
+            j--;
+        }
+        else if (target > matrix[i][j])
+        {
+            i++;
+        }
+        else
+        {
+            return true;
+        }
+    }
+    return false;
 }

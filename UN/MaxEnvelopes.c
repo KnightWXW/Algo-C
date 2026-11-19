@@ -21,7 +21,7 @@
 //          envelopes[i].length == 2
 //          1 <= wi, hi <= 105
 
-int MaxEnvelopes(int** envelopes, int envelopesSize, int* envelopesColSize);
+int MaxEnvelopes(int **envelopes, int envelopesSize, int *envelopesColSize);
 
 int main()
 {
