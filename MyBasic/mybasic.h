@@ -25,6 +25,7 @@ void PrintVecElementDouble(double *vec, int size);
 
 // 随机二维数组:
 int **GenerateRandomVec2D(int low, int high, int row, int col);
+int **GenerateRandomVecSorted2D(int low, int high, int row, int col);
 void FreeVec2D(int **vec, int row);
 void PrintVecElement2D(int **vec, int row, int col);
 

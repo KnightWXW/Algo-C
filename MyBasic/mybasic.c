@@ -8,6 +8,13 @@
 #include "../uthash/uthash.h"
 #include "../uthash/utarray.h"
 
+int CompareInt(const void *a, const void *b)
+{
+    int* tema = (int *)a;
+    int* temb = (int *)b;
+    return (*tema - *temb);
+}
+
 // 随机数:
 int GenerateRandomNum(int low, int high)
 {
@@ -79,6 +86,24 @@ int **GenerateRandomVec2D(int low, int high, int row, int col)
             int v = (rand() % (high - low + 1)) + low;
             vec[i][j] = v;
         }
+    }
+    return vec;
+}
+
+int **GenerateRandomVecSorted2D(int low, int high, int row, int col)
+{
+    int **vec = (int **)malloc(sizeof(int *) * row);
+    srand(time(0));
+    for (int i = 0; i < row; i++)
+    {
+        vec[i] = (int *)malloc(sizeof(int) * col);
+        memset(vec[i], 0, sizeof(int) * col);
+        for (int j = 0; j < col; j++)
+        {
+            int v = (rand() % (high - low + 1)) + low;
+            vec[i][j] = v;
+        }
+        qsort(vec[i], col, sizeof(int), CompareInt);
     }
     return vec;
 }
